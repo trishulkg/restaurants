@@ -31,6 +31,8 @@ await build({
   root: `${root}apps/api`, configFile: false, logLevel: 'warn', ssr: { noExternal: true },
   build: { ssr: 'src/vercel.ts', outDir: fn, emptyOutDir: false, target: 'node24', rollupOptions: { output: { entryFileNames: 'index.mjs' } } },
 });
+// Without this, Vercel reads the .js files next to index.mjs as CommonJS and the function cannot start.
+await writeFile(`${fn}/package.json`, JSON.stringify({ type: 'module' }));
 await writeFile(`${fn}/.vc-config.json`, JSON.stringify({ runtime: 'nodejs24.x', handler: 'index.mjs', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30, regions: ['fra1'] }));
 await writeFile(`${output}/config.json`, JSON.stringify({
   version: 3,
