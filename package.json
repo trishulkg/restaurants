@@ -1,0 +1,26 @@
+{
+  "name": "restaurant-platform",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "db": "npm run db -w @trishul/api",
+    "db:setup": "npm run db:migrate -w @trishul/api && npm run db:seed -w @trishul/api",
+    "dev": "concurrently -k -n api,guest,admin \"npm run dev -w @trishul/api\" \"npm run dev -w @trishul/guest\" \"npm run dev -w @trishul/admin\"",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

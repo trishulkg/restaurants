@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T06:40:09.454825+00:00",
+  "title": "Design System: Restaurant platform",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Brand",
+        "canonical": "var(--brand)"
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep",
+        "canonical": "var(--brand-deep)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The restaurant's name in the guest app."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Button hover and press"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a sheet.",
+      "html": "<button class=\"ds-btn\">Anmelden</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--brand);color:var(--brand-on);font:600 1rem 'Figtree Variable',system-ui,sans-serif;transition:filter 150ms}.ds-btn:hover{filter:brightness(.92)}.ds-btn:active{filter:brightness(.84)}.ds-btn:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}"
+    },
+    {
+      "name": "Sheet",
+      "kind": "custom",
+      "description": "The lit sheet that holds all content.",
+      "html": "<div class=\"ds-sheet\">Speisekarte</div>",
+      "css": ".ds-sheet{padding:36px 20px;border-radius:3px;background:linear-gradient(to bottom,white,color-mix(in oklab,var(--brand) 4%,white) 14rem)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The lit menu case",
+    "overview": "Both apps look like the illuminated menu display outside a restaurant: a very dark frame in the restaurant's own colour, holding near-white sheets lit from above. The user chose this from three sketches.",
+    "keyCharacteristics": [
+      "One restaurant colour drives every surface",
+      "Dark frame, light sheets, hairline rules",
+      "A classic serif for names and headings only"
+    ],
+    "rules": [
+      {
+        "name": "The Any Colour Rule",
+        "body": "Never place text on a brand tone by hand. Use the derived tokens, which are tested across 343 colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light From Above Rule",
+        "body": "A sheet fades from white at its top edge to the sheet tone over 14rem.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do let the restaurant's name lead the guest app.",
+      "Do use Figtree for buttons, labels and data."
+    ],
+    "donts": [
+      "Don't use rounded floating cards; use rows and rules on a sheet.",
+      "Don't show the platform's own name to guests."
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import '@fontsource/young-serif/latin.css';
+@import '@fontsource/young-serif/latin-ext.css';
+@import '@fontsource-variable/figtree';
+@source '.';
+
+/* --brand* are set per restaurant in restaurant.tsx; these neutral values show before it loads. */
+:root {
+  --brand: #3d4653;
+  --brand-on: #ffffff;
+  --brand-ink: #3d4653;
+  --brand-deep: #1a1f27;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-brand: var(--brand);
+  --color-brand-on: var(--brand-on);
+  --color-brand-ink: var(--brand-ink);
+  --color-deep: var(--brand-deep);
+  --color-deep-raised: color-mix(in oklab, var(--brand-deep) 86%, white);
+  --color-on-deep-soft: color-mix(in oklab, var(--brand-deep) 22%, white);
+  --color-sheet: color-mix(in oklab, var(--brand) 4%, white);
+  --color-tint: color-mix(in oklab, var(--brand) 11%, white);
+  --color-rule: color-mix(in oklab, var(--brand-deep) 28%, white);
+  --color-field: color-mix(in oklab, var(--brand-deep) 58%, white);
+  --color-ink: color-mix(in oklab, var(--brand-deep) 45%, #101214);
+  --color-ink-soft: color-mix(in oklab, var(--color-ink) 80%, white);
+  --color-danger: #a8211b;
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --radius-sheet: 3px;
+  --radius-control: 4px;
+}
+
+@layer base {
+  html { color-scheme: light; accent-color: var(--brand-ink); }
+  body { @apply bg-deep font-sans text-ink antialiased; }
+  h1, h2 { @apply font-display font-normal text-balance; }
+  ::selection { background: var(--brand); color: var(--brand-on); }
+  input { caret-color: var(--brand-ink); }
+  :focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+  .bg-deep :focus-visible { outline-color: white; }
+  .sheet :focus-visible { outline-color: var(--brand-ink); }
+}
+
+/* The sheet behind the glass, lit from the top of the frame. */
+@utility sheet {
+  border-radius: var(--radius-sheet);
+  background: linear-gradient(to bottom, white, var(--color-sheet) 14rem);
+}
+
+/* A closed restaurant switches the case light off. */
+@utility sheet-unlit {
+  border-radius: var(--radius-sheet);
+  background: color-mix(in oklab, var(--brand-deep) 9%, white);
+}
+
+.dialog::backdrop { background: color-mix(in oklab, var(--brand-deep) 78%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: raise 180ms ease-out; }
+  @keyframes raise { from { opacity: 0; transform: translateY(1.5rem); } }
+}
+
+/* Printing: only what is marked for paper. */
+.paper { display: none; }
+@media print {
+  body { background: white; }
+  #root { display: none; }
+  .paper { display: block; color: black; }
+}
