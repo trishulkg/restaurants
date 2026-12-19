@@ -84,6 +84,8 @@ No shadows. Depth comes from light sheets on a dark frame.
 
 **The Light From Above Rule.** A sheet fades from white at its top edge to the sheet tone over 14rem.
 
+**The Light Switch Rule.** When the restaurant is closed or paused, the guest menu's sheet is unlit (`sheet-unlit`).
+
 ## Shapes
 Nearly square: sheets 3px, controls 4px. Hairline rules separate rows.
 
@@ -91,6 +93,11 @@ Nearly square: sheets 3px, controls 4px. Hairline rules separate rows.
 All in `packages/ui/src/components.tsx`.
 - **Button:** primary (brand fill), quiet (underlined text), onDeep (outlined, for the frame). 48px high. Darkens on hover, 60% opacity while busy.
 - **Field:** label above, hint and error below, 48px high, red border and message on error.
+- **Button outline:** a white button with a field border, for secondary actions next to a primary one.
+- **Choice:** a full-width row with a radio button or checkbox, detail on the right.
+- **Dialog:** a sheet over the dimmed frame; from the bottom on phones, centred on wider screens.
+- **Stepper:** minus, amount, plus.
+- **ItemDialog:** options, note and amount for one dish, shared by guests and staff.
 - **LanguageSwitch:** DE and EN on the frame, current one underlined.
 - **Notice:** a single sheet for full-screen messages.
 

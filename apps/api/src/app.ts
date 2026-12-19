@@ -36,6 +36,8 @@ interface Options {
   orderLimit?: number;
   /** Also serve the built apps: guests at /, staff at /staff/. */
   serveBuiltApps?: boolean;
+  /** Runs as short-lived functions behind a trusted proxy: no open connections, and the visitor's address comes from the proxy. */
+  serverless?: boolean;
 }
 
 async function findRestaurant(db: Db, hostname: string): Promise<Restaurant | undefined> {
@@ -45,8 +47,8 @@ async function findRestaurant(db: Db, hostname: string): Promise<Restaurant | un
   return restaurant?.status === 'active' ? restaurant : undefined;
 }
 
-export async function buildApp({ env, db, logger = false, loginLimit = 20, orderLimit = 30, serveBuiltApps = false }: Options) {
-  const app = Fastify({ logger });
+export async function buildApp({ env, db, logger = false, loginLimit = 20, orderLimit = 30, serveBuiltApps = false, serverless = false }: Options) {
+  const app = Fastify({ trustProxy: serverless, logger });
   const sendOtp = otpSender(env);
 
   app.setErrorHandler((error: FastifyError | ApiError, request, reply) => {
@@ -62,7 +64,7 @@ export async function buildApp({ env, db, logger = false, loginLimit = 20, order
   });
   app.setNotFoundHandler((_request, reply) => reply.status(404).send({ error: 'not_found' satisfies ErrorCode }));
 
-  const live = createLive();
+  const live = createLive(!serverless);
   app.addHook('preClose', async () => live.close());
 
   await app.register(cookie);

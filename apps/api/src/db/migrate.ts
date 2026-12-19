@@ -15,9 +15,8 @@ export async function migrate(adminUrl: string, appUrl: string) {
 
     const role = client.escapeIdentifier(decodeURIComponent(username));
     const { rowCount } = await client.query('select 1 from pg_roles where rolname = $1', [decodeURIComponent(username)]);
-    if (!rowCount) {
-      await client.query(`create role ${role} login password ${client.escapeLiteral(decodeURIComponent(password))}`);
-    }
+    // Also when it exists, so a changed password takes effect.
+    await client.query(`${rowCount ? 'alter' : 'create'} role ${role} login password ${client.escapeLiteral(decodeURIComponent(password))}`);
     await client.query(`
       grant usage on schema public to ${role};
       grant select, insert, update, delete on all tables in schema public to ${role};

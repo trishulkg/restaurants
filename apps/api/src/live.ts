@@ -8,7 +8,7 @@ interface Listener { restaurantId: string; customerId: string | null; staff: boo
  * own login, so no data travels here. Works within one API process. Pages also
  * poll, so with several processes updates arrive later, but still arrive.
  */
-export function createLive() {
+export function createLive(enabled = true) {
   const listeners = new Set<Listener>();
   const heartbeat = setInterval(() => { for (const l of listeners) l.reply.raw.write(': \n\n'); }, 25_000);
   heartbeat.unref();
@@ -16,6 +16,8 @@ export function createLive() {
   return {
     open(listener: Listener) {
       const { reply } = listener;
+      // 204 tells the browser to stop asking; pages then poll.
+      if (!enabled) return reply.status(204).send();
       reply.hijack();
       reply.raw.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
       reply.raw.write('retry: 3000\n\n');

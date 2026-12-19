@@ -14,7 +14,7 @@ import { requireStaff } from '../session.ts';
 export const staffOrderRoutes = ({ db, live }: { db: Db; live: Live }) => async (app: FastifyInstance) => {
   app.get('/events', async (request, reply) => {
     await requireStaff(db, request);
-    live.open({ restaurantId: request.restaurant.id, customerId: null, staff: true, reply });
+    return live.open({ restaurantId: request.restaurant.id, customerId: null, staff: true, reply });
   });
 
   app.get('/orders/active', async (request): Promise<StaffOrder[]> => {

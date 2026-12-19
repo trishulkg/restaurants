@@ -1,6 +1,8 @@
 # White-label restaurant ordering: plan
 
-Status: phase 1 is built. Next: phase 2, menu.
+Status: phases 2 to 5 are built as a demo: menu, ordering, live board, payments and messages (both simulated), tables, reports, team. Next: real SMS and payment providers, then launch work (phase 6).
+
+Not built yet from sections 5 and 6: holidays, coupons, SMS and payment providers, and a certified cash register (TSE). Tests for the apps' screens come at the end.
 
 ## 1. Goal
 
@@ -30,8 +32,8 @@ Both apps use one shared API and database.
 | `packages/shared` | Types, validation, order status rules |
 | Database | Postgres |
 | Live updates | Server-sent events, with polling as fallback |
-| Background jobs | pg-boss (runs on Postgres) |
-| Images | S3-compatible storage |
+| Background jobs | None yet; needed once messages are really sent |
+| Images | In Postgres for now; move to S3-compatible storage when volumes grow |
 | Tests | Vitest, Playwright |
 
 Postgres over DynamoDB: orders, menus, payments and reports are relational and need transactions.
@@ -110,10 +112,10 @@ Delivery zones and drivers, scheduled orders, inventory, loyalty, marketing camp
 
 - **Tenant:** `restaurants`, `domains`, `staff`, `audit_logs`
 - **Customer:** `customers`, `otp_challenges`, `sessions`
-- **Menu:** `categories`, `items`, `option_groups`, `options`, `tables`
+- **Menu:** `categories`, `items` (with their options), `photos`, `tables`
 - **Orders:** `orders`, `order_items`, `order_events`
 - **Money:** `payments`, `refunds`
-- **Messages:** `notification_templates`, `notifications`
+- **Messages:** `message_templates`, `messages`
 
 Rules:
 

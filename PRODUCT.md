@@ -28,7 +28,7 @@ First market is Germany: +49 phone numbers, euro prices including VAT. German an
 - Pickup and dine-in only; no delivery in the first version (assumption).
 - One location per restaurant (assumption).
 - A tenant can choose any brand colour, so the interface must stay legible on all of them.
-- Phase 1 has no menu, ordering or payments yet. Do not imply otherwise.
+- Online payments and customer messages are simulated. The interface says so wherever it matters.
 - Undecided: payment provider, SMS provider, platform name.
 
 ## Evidence on Hand

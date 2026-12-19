@@ -40,7 +40,7 @@ export const orderingRoutes = ({ env, db, live, orderLimit }: Deps) => async (ap
 
   app.get('/guest/events', async (request, reply) => {
     const customer = await findCustomer(db, request);
-    live.open({ restaurantId: request.restaurant.id, customerId: customer?.id ?? null, staff: false, reply });
+    return live.open({ restaurantId: request.restaurant.id, customerId: customer?.id ?? null, staff: false, reply });
   });
 
   app.post('/guest/orders', { config: { rateLimit: { max: orderLimit, timeWindow: '1 minute' } } }, async (request): Promise<Order> => {

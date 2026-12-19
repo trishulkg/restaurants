@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Customer, OtpRequested } from '@trishul/shared';
 import { api, ApiFailure, Button, Field, useErrorText, useLocale } from '@trishul/ui';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { meQuery } from './me.ts';
 import { useTexts } from './texts.ts';
 
@@ -11,6 +11,9 @@ export function Login() {
   const errorText = useErrorText();
   const { locale } = useLocale();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  // Only our own cart page may be named here, never an address from outside.
+  const next = params.get('next') === 'cart' ? '/cart' : '/orders';
   const queryClient = useQueryClient();
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -25,7 +28,7 @@ export function Login() {
     mutationFn: () => api<Customer>('/guest/auth/verify', { phone: sent!.phone, code, locale }),
     onSuccess: (customer) => {
       queryClient.setQueryData(meQuery.queryKey, customer);
-      void navigate('/', { replace: true });
+      void navigate(next, { replace: true });
     },
   });
 
@@ -35,11 +38,11 @@ export function Login() {
     return (
       <form key="phone" noValidate onSubmit={(event) => { event.preventDefault(); request.mutate(phone); }}>
         <h1 className="text-3xl">{t.login}</h1>
-        <p className="mt-3 mb-8 max-w-[45ch] text-ink-soft">{t.loginText}</p>
+        <p className="mt-3 mb-8 max-w-[45ch] text-ink-soft">{next === '/cart' ? t.loginWhy : t.loginText}</p>
         <Field label={t.phone} type="tel" name="phone" autoComplete="tel" autoFocus value={phone} maxLength={32}
           onChange={(event) => setPhone(event.target.value)} error={error ? errorText(error) : undefined} />
         <Button type="submit" className="mt-6 w-full" busy={request.isPending}>{t.sendCode}</Button>
-        <Button variant="quiet" className="mt-2 w-full" onClick={() => navigate('/')}>{t.back}</Button>
+        <Button variant="quiet" className="mt-2 w-full" onClick={() => navigate(next === '/cart' ? '/cart' : '/')}>{t.back}</Button>
       </form>
     );
   }

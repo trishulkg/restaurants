@@ -6,6 +6,7 @@ const BUTTON = 'inline-flex min-h-12 items-center justify-center rounded-control
 const VARIANTS = {
   primary: 'bg-brand text-brand-on enabled:hover:brightness-92 enabled:active:brightness-84',
   quiet: 'text-brand-ink underline decoration-1 underline-offset-4 enabled:hover:decoration-2',
+  outline: 'border border-field bg-white text-ink enabled:hover:border-ink enabled:hover:bg-tint',
   onDeep: 'border border-on-deep-soft/50 text-white enabled:hover:bg-deep-raised',
 };
 
